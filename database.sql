@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS tellu_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE tellu_db;
+
+CREATE TABLE IF NOT EXISTS posts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  category VARCHAR(40) NOT NULL,
+  requirement VARCHAR(500) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX idx_posts_active_created (is_active, created_at)
+) ENGINE=InnoDB;
